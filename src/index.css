@@ -1,0 +1,277 @@
+/* --- Variables Globales --- */
+/* Aquí defino mis colores y fuentes principales para usarlos fácil en todos lados */
+:root {
+  --primary-bg: #0a0a0a;
+  --secondary-bg: #1e293b;
+  --accent: #ef4444;
+  --accent-glow: rgba(239, 68, 68, 0.4);
+  --text-main: #1e293b;
+  --text-secondary: #475569;
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  /* Borde más visible */
+
+  font-family: 'Open Sans', 'Roboto', 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+  color: var(--text-main);
+  background-color: var(--primary-bg);
+}
+
+/* --- Configuración Base --- */
+/* Le quito los márgenes por defecto del navegador y pongo mi fondo xon degradado vertical */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #ef4444 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  overflow-x: hidden;
+}
+
+
+/* Clases genéricas para centrar cosas y dar márgenes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Glass Panel con Borde Visible */
+/* Este es el efecto de "vidrio esmerilado" para los paneles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* Borde más ancho y visible */
+  border: 2px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Animaciones */
+/* Aquí creo las animaciones como el fade-in para que la entrada sea suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.hover-scale {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hover-scale:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Componentes */
+/* Aquí empiezo a estilar las partes específicas de mi UI */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.search-container {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Barra de búsqueda con borde también más visible */
+.search-input {
+  width: 100%;
+  max-width: 700px;
+  padding: 1.2rem 2rem;
+  font-size: 1.15rem;
+  color: #1e293b;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  /* Borde 2px para match */
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.search-input::placeholder {
+  color: #64748b;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.search-input:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.15);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Contenedor Grid para que las tarjetas se acomoden solas según el espacio */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+/* Estilo base de la tarjeta de Pokémon para mantener sincronia en el diseño */
+.pokemon-card {
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Aqui defino las propiedades de las tarjetas impares (las que salen de color blanco) */
+.grid-container .pokemon-card:nth-child(odd) {
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  color: #0f172a;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Aqui defino las propiedades de las tarjetas impares (las que salen de color rojo) */
+.grid-container .pokemon-card:nth-child(even) {
+  background: linear-gradient(135deg, #ef4444, #991b1b);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+}
+
+.pokemon-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pokemon-img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s ease;
+}
+
+.pokemon-card:hover .pokemon-img {
+  transform: scale(1.1) translateY(-5px);
+}
+
+.pokemon-name {
+  text-transform: capitalize;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.pokemon-types {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.type-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.grid-container .pokemon-card:nth-child(odd) .type-badge {
+  background: rgba(15, 23, 42, 0.05);
+  color: #334155;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.grid-container .pokemon-card:nth-child(even) .type-badge {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 0;
+  background: transparent;
+}
+
+
+/* Botones y Paginación  */
+/* Estilos para mis botones con efectos al pasar el mouse */
+.btn {
+  padding: 0.8rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(4px);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 15px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+
+/* El circulito que gira mientras carga la API */
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--accent);
+  margin: 4rem auto;
+  animation: spin 0.8s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

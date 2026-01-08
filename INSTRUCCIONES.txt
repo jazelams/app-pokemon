@@ -1,0 +1,36 @@
+GUÍA PARA EJECUTAR LA APLICACIÓN LOCALMENTE
+
+Esta guía describe los pasos necesarios para instalar y ejecutar la aplicación  en su máquina local.
+
+REQUISITOS PREVIOS:
+1. Tener instalado Node.js.
+   Puede verificarlo ejecutando en su terminal: node -v
+2. Tener instalado Git (opcional, si desea clonar el repositorio).
+
+PASO A PASO:
+
+1. OBTENER EL CÓDIGO
+   - Si tiene acceso al repositorio, clone el proyecto:
+     git clone <LINK_DEL_REPOSITORIO>
+   - O descargue el archivo ZIP y descomprímalo en una carpeta de su elección.
+
+2. ABRIR LA TERMINAL
+   - Abra su línea de comandos (Terminal, CMD, PowerShell).
+   - Navegue hasta la carpeta del proyecto.
+
+3. INSTALAR DEPENDENCIAS
+   - Ejecute el siguiente comando para descargar las librerías necesarias (React, Vite, Redux, etc.):
+     npm install
+
+4. EJECUTAR LA APLICACIÓN
+   - Una vez finalizada la instalación, inicie el servidor de desarrollo con:
+     npm run dev
+
+5. ACCEDER A LA WEB
+   - La terminal mostrará una dirección local, usualmente:
+     http://localhost:5173
+   - Abra esa dirección en su navegador web de su agrado.
+
+NOTAS ADICIONALES:
+- Si el puerto 5173 está ocupado, la terminal le asignará otro automáticamente (ej. 5174). Fíjese en el mensaje de salida.
+- Para detener la aplicación, presione "Ctrl + C" en la terminal.
