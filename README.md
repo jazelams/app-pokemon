@@ -1,4 +1,4 @@
-# Examen Técnico Junior Frontend - PokéDex Pro
+# Examen Técnico Junior Frontend 
 
 Esta aplicación fue construida como parte de una prueba técnica para demostrar habilidades en React, Redux Toolkit, Consumo de APIs y Diseño UI/UX Responsive.
 
